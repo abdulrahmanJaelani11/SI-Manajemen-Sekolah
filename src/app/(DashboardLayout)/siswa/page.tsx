@@ -841,7 +841,7 @@ export default function SiswaPage() {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800 [&>tr:nth-child(even)]:bg-slate-50/60">
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800 [&>tr:nth-child(even)]:bg-slate-50/60 dark:[&>tr:nth-child(even)]:bg-slate-800/40">
               {loading ? (
                 <tr>
                   <td colSpan={8} className="py-12 text-center text-slate-500">

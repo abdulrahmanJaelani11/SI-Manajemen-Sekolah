@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import { ApexOptions } from 'apexcharts'
 import { formatRupiah } from '@/lib/terbilang'
 import { PieChart, ShieldCheck, AlertCircle } from 'lucide-react'
+import { useTheme } from 'next-themes'
 
 const Chart = dynamic(() => import('react-apexcharts'), { ssr: false })
 
@@ -17,6 +18,8 @@ export default function RasioKasDonut({
   totalPenerimaan,
   estimasiTunggakan,
 }: RasioKasDonutProps) {
+  const { theme, resolvedTheme } = useTheme()
+  const isDark = (resolvedTheme || theme) === 'dark'
   const total = totalPenerimaan + estimasiTunggakan
   const persenTerbayar = total > 0 ? Math.round((totalPenerimaan / total) * 100) : 0
   const persenTunggakan = total > 0 ? 100 - persenTerbayar : 0
@@ -42,7 +45,7 @@ export default function RasioKasDonut({
               fontSize: '11px',
               fontFamily: 'inherit',
               fontWeight: 600,
-              color: '#64748b',
+              color: isDark ? '#94a3b8' : '#64748b',
               offsetY: -4,
             },
             value: {
@@ -50,7 +53,7 @@ export default function RasioKasDonut({
               fontSize: '18px',
               fontFamily: 'monospace',
               fontWeight: 800,
-              color: '#0f172a',
+              color: isDark ? '#f8fafc' : '#0f172a',
               offsetY: 4,
               formatter: () => `${persenTerbayar}%`,
             },
@@ -61,7 +64,7 @@ export default function RasioKasDonut({
               fontSize: '10px',
               fontFamily: 'inherit',
               fontWeight: 700,
-              color: '#64748b',
+              color: isDark ? '#94a3b8' : '#64748b',
               formatter: () => `${persenTerbayar}%`,
             },
           },
@@ -70,7 +73,7 @@ export default function RasioKasDonut({
     },
     stroke: {
       width: 2,
-      colors: ['#ffffff'],
+      colors: [isDark ? '#0f172a' : '#ffffff'],
     },
     dataLabels: {
       enabled: false,

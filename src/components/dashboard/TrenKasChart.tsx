@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import { ApexOptions } from 'apexcharts'
 import { formatRupiah } from '@/lib/terbilang'
 import { TrendingUp } from 'lucide-react'
+import { useTheme } from 'next-themes'
 
 const Chart = dynamic(() => import('react-apexcharts'), { ssr: false })
 
@@ -23,6 +24,8 @@ export default function TrenKasChart({
   totalPenerimaan,
   tahunAjaran = '2024/2025',
 }: TrenKasChartProps) {
+  const { theme, resolvedTheme } = useTheme()
+  const isDark = (resolvedTheme || theme) === 'dark'
   const [chartType, setChartType] = useState<'bar' | 'area'>('bar')
 
   const categories = useMemo(() => {
@@ -98,7 +101,7 @@ export default function TrenKasChart({
         categories: categories,
         labels: {
           style: {
-            colors: '#64748b',
+            colors: isDark ? '#94a3b8' : '#64748b',
             fontSize: '11px',
             fontWeight: 500,
           },
@@ -111,7 +114,7 @@ export default function TrenKasChart({
         forceNiceScale: true,
         labels: {
           style: {
-            colors: '#64748b',
+            colors: isDark ? '#94a3b8' : '#64748b',
             fontSize: '11px',
           },
           formatter: (val) => {
@@ -122,7 +125,7 @@ export default function TrenKasChart({
         },
       },
       grid: {
-        borderColor: '#f1f5f9',
+        borderColor: isDark ? '#334155' : '#f1f5f9',
         strokeDashArray: 4,
         yaxis: { lines: { show: true } },
         xaxis: { lines: { show: false } },
@@ -137,7 +140,7 @@ export default function TrenKasChart({
         },
       },
     }
-  }, [chartType, categories, isArea])
+  }, [chartType, categories, isArea, isDark])
 
   const series = useMemo(() => {
     return [

@@ -4,6 +4,7 @@ import React from 'react'
 import dynamic from 'next/dynamic'
 import { ApexOptions } from 'apexcharts'
 import { GraduationCap } from 'lucide-react'
+import { useTheme } from 'next-themes'
 
 const Chart = dynamic(() => import('react-apexcharts'), { ssr: false })
 
@@ -23,6 +24,8 @@ export default function JenjangDonutChart({
   jenjangList,
   totalSiswa,
 }: JenjangDonutChartProps) {
+  const { theme, resolvedTheme } = useTheme()
+  const isDark = (resolvedTheme || theme) === 'dark'
   const labels = jenjangList?.map((j) => j.kode) || ['SD', 'SMP', 'SMA']
   const series = jenjangList?.map((j) => j.totalSiswa) || [0, 0, 0]
   const colors = COLOR_PALETTE.slice(0, Math.max(labels.length, 1))
@@ -52,7 +55,7 @@ export default function JenjangDonutChart({
               fontSize: '11px',
               fontFamily: 'inherit',
               fontWeight: 600,
-              color: '#64748b',
+              color: isDark ? '#94a3b8' : '#64748b',
               offsetY: -4,
             },
             value: {
@@ -60,7 +63,7 @@ export default function JenjangDonutChart({
               fontSize: '18px',
               fontFamily: 'monospace',
               fontWeight: 800,
-              color: '#0f172a',
+              color: isDark ? '#f8fafc' : '#0f172a',
               offsetY: 4,
               formatter: (val) => `${val} Siswa`,
             },
@@ -71,7 +74,7 @@ export default function JenjangDonutChart({
               fontSize: '10px',
               fontFamily: 'inherit',
               fontWeight: 700,
-              color: '#64748b',
+              color: isDark ? '#94a3b8' : '#64748b',
               formatter: () => `${totalSiswa || 0}`,
             },
           },
@@ -80,7 +83,7 @@ export default function JenjangDonutChart({
     },
     stroke: {
       width: 2,
-      colors: ['#ffffff'],
+      colors: [isDark ? '#0f172a' : '#ffffff'],
     },
     dataLabels: {
       enabled: false,

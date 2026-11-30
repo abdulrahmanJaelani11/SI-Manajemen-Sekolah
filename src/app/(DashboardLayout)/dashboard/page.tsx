@@ -222,7 +222,7 @@ export default function DashboardPage() {
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 border-t-4 border-t-emerald-500">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500">Penerimaan Hari Ini</span>
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Penerimaan Hari Ini</span>
               <div className="rounded-lg bg-emerald-50 p-2 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
                 <Coins className="h-4 w-4" />
               </div>
@@ -230,12 +230,12 @@ export default function DashboardPage() {
             <p className="mt-2 text-xl font-extrabold text-emerald-600 dark:text-emerald-400">
               {formatRupiah(stats?.finansial?.penerimaanHariIni || 0)}
             </p>
-            <p className="text-xs text-slate-500">Kas masuk hari ini</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Kas masuk hari ini</p>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 border-t-4 border-t-[#2563EB]">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500">Transaksi Hari Ini</span>
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Transaksi Hari Ini</span>
               <div className="rounded-lg bg-blue-50 p-2 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
                 <Receipt className="h-4 w-4" />
               </div>
@@ -243,12 +243,12 @@ export default function DashboardPage() {
             <p className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
               {stats?.finansial?.transaksiHariIni || 0} Struk
             </p>
-            <p className="text-xs text-slate-500">Kuitansi berhasil terbit</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Kuitansi berhasil terbit</p>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 border-t-4 border-t-[#1E3A8A]">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500">Total Akumulasi Kas SPP</span>
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Akumulasi Kas SPP</span>
               <div className="rounded-lg bg-indigo-50 p-2 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
                 <Wallet className="h-4 w-4" />
               </div>
@@ -256,12 +256,12 @@ export default function DashboardPage() {
             <p className="mt-2 text-xl font-extrabold text-indigo-600 dark:text-indigo-400">
               {formatRupiah(stats?.finansial?.totalPenerimaan || 0)}
             </p>
-            <p className="text-xs text-slate-500">Total seluruh dana terhimpun</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Total seluruh dana terhimpun</p>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 border-t-4 border-t-rose-500">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500">Estimasi Piutang SPP</span>
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Estimasi Piutang SPP</span>
               <div className="rounded-lg bg-rose-50 p-2 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400">
                 <AlertTriangle className="h-4 w-4" />
               </div>
@@ -269,7 +269,7 @@ export default function DashboardPage() {
             <p className="mt-2 text-xl font-extrabold text-rose-600 dark:text-rose-400">
               {formatRupiah(stats?.finansial?.estimasiTunggakan || 0)}
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Dari {stats?.finansial?.totalSiswaNunggak || 0} santri/siswa nunggak
             </p>
           </div>
@@ -378,7 +378,7 @@ export default function DashboardPage() {
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   5 Transaksi SPP Terbaru
                 </h3>
-                <p className="text-xs text-slate-500">Aktivitas loket kasir paling mutakhir</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Aktivitas loket kasir paling mutakhir</p>
               </div>
               <Link
                 href="/spp/riwayat"
@@ -416,7 +416,7 @@ export default function DashboardPage() {
                         </td>
                         <td className="py-2.5">
                           <p className="font-semibold text-slate-900 dark:text-white">{tx.namaSiswa}</p>
-                          <p className="text-[10px] text-slate-500 font-mono">{tx.kelas}</p>
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">{tx.kelas}</p>
                         </td>
                         <td className="py-2.5 font-semibold text-slate-800 dark:text-slate-200">
                           {tx.bulan}

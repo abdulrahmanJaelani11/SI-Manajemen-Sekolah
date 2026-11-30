@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button'
 export const Register = () => {
   return (
     <>
-      <div className='h-screen w-full flex justify-center items-center bg-lightprimary'>
+      <div className='h-screen w-full flex justify-center items-center bg-lightprimary dark:bg-slate-950 transition-colors'>
         <div className='md:min-w-[450px] min-w-max'>
           <CardBox>
             <div className='flex justify-center mb-4'>

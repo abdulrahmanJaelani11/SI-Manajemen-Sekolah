@@ -12,12 +12,14 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import Search from "./Search";
 
 const Header = () => {
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
   const [mobileMenu, setMobileMenu] = useState("");
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const handleScroll = () => {
       if (window.scrollY > 50) {
         setIsSticky(true);
@@ -32,19 +34,23 @@ const Header = () => {
     };
   }, []);
 
+  const isDark = mounted ? (resolvedTheme || theme) === "dark" : false;
+
   const toggleMode = () => {
-    setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
+    setTheme(isDark ? "light" : "dark");
   };
 
   return (
     <>
       <header
-        className={`sticky top-0 z-2 ${
-          isSticky ? "bg-white shadow-md fixed w-full border-b border-slate-200" : "bg-white border-b border-slate-200"
+        className={`sticky top-0 z-20 transition-colors duration-200 ${
+          isSticky
+            ? "bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-md fixed w-full border-b border-slate-200 dark:border-slate-800"
+            : "bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800"
         }`}
       >
         <nav
-          className={`rounded-none  py-4 sm:ps-6 max-w-full! sm:pe-10 dark:bg-dark flex justify-between items-center px-6`}
+          className={`rounded-none py-4 sm:ps-6 max-w-full! sm:pe-10 bg-transparent flex justify-between items-center px-6`}
         >
           {/* Mobile Toggle Icon */}
           <div
@@ -64,15 +70,20 @@ const Header = () => {
             <div
               className="hover:text-primary px-2 md:px-15 group focus:ring-0 rounded-full flex justify-center items-center cursor-pointer relative"
               onClick={toggleMode}
+              title={isDark ? "Beralih ke Mode Terang" : "Beralih ke Mode Gelap"}
             >
               <span className="flex items-center justify-center relative after:absolute after:w-10 after:h-10 after:rounded-full after:-top-1/2 group-hover:after:bg-lightprimary">
-                {theme === "light" ? (
-                  <Icon icon="tabler:moon" width="20" className="text-foreground dark:text-muted-foreground group-hover:text-primary dark:group-hover:text-primary" />
-                ) : (
+                {isDark ? (
                   <Icon
                     icon="solar:sun-bold-duotone"
                     width="20"
-                    className="text-foreground dark:text-muted-foreground group-hover:text-primary dark:group-hover:text-primary"
+                    className="text-amber-400 group-hover:text-amber-300"
+                  />
+                ) : (
+                  <Icon
+                    icon="tabler:moon"
+                    width="20"
+                    className="text-slate-700 dark:text-slate-300 group-hover:text-primary"
                   />
                 )}
               </span>
@@ -102,15 +113,20 @@ const Header = () => {
                 <div
                   className="hover:text-primary px-15 group focus:ring-0 rounded-full flex justify-center items-center cursor-pointer text-gray relative"
                   onClick={toggleMode}
+                  title={isDark ? "Beralih ke Mode Terang" : "Beralih ke Mode Gelap"}
                 >
                   <span className="flex items-center justify-center relative after:absolute after:w-10 after:h-10 after:rounded-full after:-top-1/2 group-hover:after:bg-lightprimary">
-                    {theme === "light" ? (
-                      <Icon icon="tabler:moon" width="20" className="text-foreground dark:text-muted-foreground group-hover:text-primary dark:group-hover:text-primary" />
-                    ) : (
+                    {isDark ? (
                       <Icon
                         icon="solar:sun-bold-duotone"
                         width="20"
-                        className="text-foreground dark:text-muted-foreground group-hover:text-primary dark:group-hover:text-primary"
+                        className="text-amber-400 group-hover:text-amber-300"
+                      />
+                    ) : (
+                      <Icon
+                        icon="tabler:moon"
+                        width="20"
+                        className="text-slate-700 dark:text-slate-300 group-hover:text-primary"
                       />
                     )}
                   </span>

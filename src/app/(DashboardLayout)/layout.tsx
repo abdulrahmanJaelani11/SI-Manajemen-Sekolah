@@ -14,13 +14,13 @@ export default function Layout({
   return (
     <PermissionProvider>
       <InstitutionProvider>
-        <div className='flex w-full min-h-screen'>
-          <div className='page-wrapper flex w-full'>
+        <div className='flex w-full min-h-screen bg-slate-100/80 dark:bg-slate-950 transition-colors'>
+          <div className='page-wrapper flex w-full min-h-screen bg-slate-100/80 dark:bg-slate-950'>
             {/* Header/sidebar */}
             <div className='xl:block hidden'>
               <Sidebar />
             </div>
-            <div className='body-wrapper w-full bg-slate-100/80'>
+            <div className='body-wrapper w-full min-h-screen bg-slate-100/80 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors'>
               {/* Top Header  */}
               <Header />
               {/* Body Content with RBAC Protection */}

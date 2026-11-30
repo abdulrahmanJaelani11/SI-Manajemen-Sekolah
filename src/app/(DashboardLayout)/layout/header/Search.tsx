@@ -62,12 +62,12 @@ function Search() {
           icon='solar:magnifer-linear'
           width='18'
           height='18'
-          className='absolute left-3 top-1/2 -translate-y-1/2'
+          className='absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500'
         />
 
         <Input
-          placeholder='Search....'
-          className='rounded-xl pl-10 bg-slate-50 border-slate-200 focus:ring-2 focus:ring-[#3B82F6]'
+          placeholder='Cari menu atau fitur...'
+          className='rounded-xl pl-10 bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#3B82F6] dark:bg-slate-800 dark:border-slate-700 dark:text-white dark:placeholder:text-slate-500'
           required
           value={query}
           onChange={(e) => setQuery(e.target.value)}

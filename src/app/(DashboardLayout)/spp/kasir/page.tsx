@@ -327,7 +327,7 @@ function KasirSppContent() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">Penerimaan Hari Ini</span>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Penerimaan Hari Ini</span>
             <div className="rounded-lg bg-emerald-50 p-2 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400">
               <Coins className="h-4 w-4" />
             </div>
@@ -335,12 +335,12 @@ function KasirSppContent() {
           <p className="mt-2 text-xl font-bold text-emerald-600 dark:text-emerald-400">
             {formatRupiah(stats.penerimaanHariIni)}
           </p>
-          <p className="text-xs text-slate-500">Setoran kas masuk hari ini</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Setoran kas masuk hari ini</p>
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">Transaksi Hari Ini</span>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Transaksi Hari Ini</span>
             <div className="rounded-lg bg-blue-50 p-2 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
               <Receipt className="h-4 w-4" />
             </div>
@@ -348,12 +348,12 @@ function KasirSppContent() {
           <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
             {stats.totalTransaksiHariIni} Struk
           </p>
-          <p className="text-xs text-slate-500">Kuitansi berhasil diterbitkan</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Kuitansi berhasil diterbitkan</p>
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">Total Akumulasi Kas SPP</span>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Akumulasi Kas SPP</span>
             <div className="rounded-lg bg-indigo-50 p-2 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400">
               <Wallet className="h-4 w-4" />
             </div>
@@ -361,12 +361,12 @@ function KasirSppContent() {
           <p className="mt-2 text-xl font-bold text-indigo-600 dark:text-indigo-400">
             {formatRupiah(stats.totalPenerimaan)}
           </p>
-          <p className="text-xs text-slate-500">Keseluruhan dana iuran masuk</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Keseluruhan dana iuran masuk</p>
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">Total Bulan Terbayar</span>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Bulan Terbayar</span>
             <div className="rounded-lg bg-purple-50 p-2 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400">
               <CalendarCheck className="h-4 w-4" />
             </div>
@@ -374,7 +374,7 @@ function KasirSppContent() {
           <p className="mt-2 text-2xl font-bold text-purple-600 dark:text-purple-400">
             {stats.totalBulanTerbayar} Bulan
           </p>
-          <p className="text-xs text-slate-500">Total setoran bulan terverifikasi</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Total setoran bulan terverifikasi</p>
         </div>
       </div>
 

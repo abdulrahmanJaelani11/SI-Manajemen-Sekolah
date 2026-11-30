@@ -46,7 +46,7 @@ const isUrlActive = (url?: string, currentPath = '') => {
 
 const SidebarLayout = ({ onClose }: { onClose?: () => void }) => {
   const pathname = usePathname()
-  const { theme } = useTheme()
+  const { theme, resolvedTheme } = useTheme()
   const { canView, user } = usePermission()
   const { hasJurusan } = useInstitution()
   const [activePeriodLabel, setActivePeriodLabel] = useState('2024/2025')
@@ -101,8 +101,8 @@ const SidebarLayout = ({ onClose }: { onClose?: () => void }) => {
     return () => window.removeEventListener('menu-updated', fetchDynamicMenus)
   }, [])
 
-  // Only allow "light" or "dark" for AMSidebar
-  const sidebarMode = theme === 'light' || theme === 'dark' ? theme : undefined
+  // Mode sidebar disesuaikan dengan tema aktif (light atau dark)
+  const sidebarMode = (resolvedTheme || theme) === 'dark' ? 'dark' : 'light'
 
   // Filter menu items berdasarkan izin peran RBAC dan ketersediaan kejuruan (hasJurusan)
   const filteredSections = useMemo(() => {
