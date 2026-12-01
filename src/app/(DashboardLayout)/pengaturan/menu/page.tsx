@@ -315,7 +315,7 @@ export default function ManajemenMenuPage() {
         {allowCreate && (
           <button
             onClick={handleOpenAdd}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-blue-500/20 hover:bg-[#1E3A8A] transition active:scale-95"
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-blue-500/20 hover:bg-blue-900 transition active:scale-95"
           >
             <Plus className="h-4 w-4" />
             <span>Tambah Menu Baru</span>

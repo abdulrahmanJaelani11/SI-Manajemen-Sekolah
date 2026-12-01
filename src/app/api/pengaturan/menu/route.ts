@@ -4,7 +4,7 @@ import { apiError, apiSuccess } from '@/lib/api-response'
 import { requirePermission } from '@/lib/auth/api-guard'
 
 export const PROTECTED_SYSTEM_PATHS = [
-  '/',
+  '/dashboard',
   '/siswa',
   '/kelas',
   '/jurusan',

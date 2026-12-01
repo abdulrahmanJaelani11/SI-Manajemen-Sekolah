@@ -68,7 +68,7 @@ export default async function PortalGuruPage() {
                     className="h-full w-full object-cover group-hover:scale-105 transition"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-tr from-blue-600 to-indigo-600 text-white">
+                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-tr from-blue-600 to-blue-900 text-white">
                     <User className="h-12 w-12" />
                   </div>
                 )}

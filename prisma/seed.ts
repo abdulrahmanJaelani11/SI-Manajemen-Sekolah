@@ -134,7 +134,7 @@ async function main() {
   if (bendaharaRoleId) {
     for (const menu of createdMenus) {
       const isFinansial = menu.path.startsWith('/spp') || menu.path.startsWith('/keuangan')
-      const isDashboard = menu.path === '/'
+      const isDashboard = menu.path === '/dashboard'
       const isSiswaView = menu.path === '/siswa' || menu.path === '/kelas'
 
       await prisma.secRoleMenu.upsert({

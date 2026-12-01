@@ -145,8 +145,8 @@ export default async function PortalHomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Kolom Kiri: Narasi Profil & Sambutan */}
           <div className="lg:col-span-7 space-y-6" data-aos="fade-right" data-aos-duration="800">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#1E3A8A]/10 px-3.5 py-1 text-xs font-bold text-[#1E3A8A] border border-[#1E3A8A]/20">
-              <Sparkles className="h-3.5 w-3.5 text-[#2563EB]" />
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-900/10 px-3.5 py-1 text-xs font-bold text-blue-900 border border-blue-900/20">
+              <Sparkles className="h-3.5 w-3.5 text-blue-600" />
               <span>Tentang Lembaga Kami</span>
             </div>
 
@@ -197,7 +197,7 @@ export default async function PortalHomePage() {
             <div className="pt-2">
               <Link
                 href="/portal/profil"
-                className="inline-flex items-center gap-2 text-sm font-bold text-[#2563EB] hover:text-[#1E3A8A] group transition"
+                className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-900 group transition"
               >
                 <span>Baca Selengkapnya Profil &amp; Visi Misi Lembaga</span>
                 <ArrowRight className="h-4 w-4 transform group-hover:translate-x-1.5 transition duration-200" />
@@ -208,7 +208,7 @@ export default async function PortalHomePage() {
           {/* Kolom Kanan: 4 Kartu Statistik Metrik */}
           <div className="lg:col-span-5" data-aos="fade-left" data-aos-duration="800">
             <div className="grid grid-cols-2 gap-4">
-              <div data-aos="zoom-in" data-aos-delay="100" className="rounded-2xl bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] p-6 text-white shadow-xl shadow-blue-900/20 hover:scale-105 hover:shadow-2xl transition-all duration-300 group cursor-default">
+              <div data-aos="zoom-in" data-aos-delay="100" className="rounded-2xl bg-gradient-to-br from-blue-900 to-blue-600 p-6 text-white shadow-xl shadow-blue-900/20 hover:scale-105 hover:shadow-2xl transition-all duration-300 group cursor-default">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20 backdrop-blur-md group-hover:rotate-6 transition-transform">
                   <GraduationCap className="h-6 w-6 text-amber-300" />
                 </div>
@@ -245,7 +245,7 @@ export default async function PortalHomePage() {
       </section>
 
       {/* 3.5. BANNER LAYANAN MANDIRI SANTRI & WALI MURID */}
-      <section className="bg-gradient-to-r from-[#1E3A8A] via-[#172554] to-[#1E3A8A] text-white py-14 px-4 sm:px-8 border-y border-blue-900/60" data-aos="fade-up">
+      <section className="bg-gradient-to-r from-blue-900 via-blue-950 to-blue-900 text-white py-14 px-4 sm:px-8 border-y border-blue-900/60" data-aos="fade-up">
         <div className="max-w-7xl mx-auto rounded-3xl bg-white/5 border border-white/10 p-6 sm:p-10 backdrop-blur-md relative overflow-hidden shadow-2xl hover:border-white/20 transition-all duration-300">
           <div className="absolute -right-10 -bottom-10 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
           <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -325,7 +325,7 @@ export default async function PortalHomePage() {
                   key={item.id}
                   data-aos="fade-up"
                   data-aos-delay={idx * 150}
-                  className="group flex flex-col justify-between overflow-hidden rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-[#2563EB]/40 transition-all duration-300"
+                  className="group flex flex-col justify-between overflow-hidden rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-blue-600/40 transition-all duration-300"
                 >
                   <div>
                     <div className="relative h-48 w-full overflow-hidden bg-slate-100">
@@ -340,7 +340,7 @@ export default async function PortalHomePage() {
                           <Newspaper className="h-10 w-10" />
                         </div>
                       )}
-                      <span className="absolute top-3 left-3 rounded-full bg-[#2563EB] px-3 py-1 text-[11px] font-bold text-white shadow-md">
+                      <span className="absolute top-3 left-3 rounded-full bg-blue-600 px-3 py-1 text-[11px] font-bold text-white shadow-md">
                         {item.kategori || 'Pengumuman'}
                       </span>
                     </div>
@@ -357,7 +357,7 @@ export default async function PortalHomePage() {
                         </span>
                       </div>
 
-                      <h3 className="text-base font-bold text-slate-900 group-hover:text-[#2563EB] transition-colors line-clamp-2 leading-snug">
+                      <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
                         <Link href={`/portal/berita/${item.slug}`}>{item.judul}</Link>
                       </h3>
 
@@ -370,7 +370,7 @@ export default async function PortalHomePage() {
                   <div className="px-6 pb-6 pt-0">
                     <Link
                       href={`/portal/berita/${item.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] group-hover:text-[#1E3A8A] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 group-hover:text-blue-900 transition-colors"
                     >
                       <span>Baca Selengkapnya</span>
                       <ArrowRight className="h-3.5 w-3.5 transform group-hover:translate-x-1.5 transition-transform" />
@@ -387,7 +387,7 @@ export default async function PortalHomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-8 overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10" data-aos="fade-up">
           <div>
-            <div className="flex items-center gap-2 text-indigo-600 text-xs font-bold uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-blue-600 text-xs font-bold uppercase tracking-wider">
               <Building2 className="h-4 w-4" />
               <span>Infrastruktur Kampus</span>
             </div>
@@ -429,7 +429,7 @@ export default async function PortalHomePage() {
                 </span>
               </div>
               <div className="p-5">
-                <h3 className="font-bold text-slate-900 text-sm group-hover:text-[#2563EB] transition-colors">{f.nama}</h3>
+                <h3 className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition-colors">{f.nama}</h3>
                 <p className="mt-1.5 text-xs text-slate-600 line-clamp-2 leading-relaxed">
                   {f.deskripsi || 'Fasilitas penunjang aktivitas belajar mengajar.'}
                 </p>
@@ -440,7 +440,7 @@ export default async function PortalHomePage() {
       </section>
 
       {/* 6. GALERI DOKUMENTASI KEGIATAN */}
-      <section className="bg-[#1E3A8A] text-white py-16 overflow-hidden">
+      <section className="bg-blue-900 text-white py-16 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10" data-aos="fade-up">
             <div>
@@ -510,7 +510,7 @@ export default async function PortalHomePage() {
 
       {/* 7. LOKASI, KONTAK, DAN CALL TO ACTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 overflow-hidden" id="kontak" data-aos="zoom-in-up">
-        <div className="rounded-3xl bg-gradient-to-br from-[#1E3A8A] via-[#1E3A8A] to-[#2563EB] text-white p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-br from-blue-900 via-blue-900 to-blue-600 text-white p-8 sm:p-12 shadow-2xl relative overflow-hidden">
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <span className="inline-block rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 px-3.5 py-1 text-xs font-bold tracking-wide uppercase">
@@ -537,7 +537,7 @@ export default async function PortalHomePage() {
             <div className="lg:col-span-4 flex flex-col gap-3">
               <Link
                 href="/"
-                className="w-full text-center rounded-2xl bg-white px-6 py-3.5 text-sm font-bold text-[#1E3A8A] shadow-xl hover:bg-slate-100 hover:scale-105 transition-all duration-200 active:scale-95"
+                className="w-full text-center rounded-2xl bg-white px-6 py-3.5 text-sm font-bold text-blue-900 shadow-xl hover:bg-slate-100 hover:scale-105 transition-all duration-200 active:scale-95"
               >
                 Akses Dashboard Manajemen
               </Link>

@@ -45,9 +45,9 @@ const THEME_PRESETS = [
   {
     id: 'default',
     nama: 'Default Modern Blue',
-    primary: '#5d87ff',
-    primaryDark: '#4570ea',
-    accent: '#13deb9',
+    primary: '#2563eb',
+    primaryDark: '#1e3a8a',
+    accent: '#3b82f6',
     nuansa: 'Tampilan bawaan template modern dan bersih',
   },
   {
@@ -200,6 +200,32 @@ export default function PengaturanSekolahPage() {
             warnaPrimaryDark: preset.primaryDark,
             warnaAccent: preset.accent,
           },
+        })
+      )
+    }
+  }
+
+  // Kustomisasi Hex Warna Mandiri dengan pratinjau langsung
+  const handleCustomColorChange = (
+    field: 'warnaPrimary' | 'warnaPrimaryDark' | 'warnaAccent',
+    value: string
+  ) => {
+    const nextTheme = {
+      warnaPrimary: field === 'warnaPrimary' ? value : formData.warnaPrimary,
+      warnaPrimaryDark: field === 'warnaPrimaryDark' ? value : formData.warnaPrimaryDark,
+      warnaAccent: field === 'warnaAccent' ? value : formData.warnaAccent,
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      ...nextTheme,
+      temaPreset: 'custom',
+    }))
+
+    if (typeof window !== 'undefined' && /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/.test(value.trim())) {
+      window.dispatchEvent(
+        new CustomEvent('school-theme-updated', {
+          detail: nextTheme,
         })
       )
     }
@@ -753,13 +779,13 @@ export default function PengaturanSekolahPage() {
                     <input
                       type="color"
                       value={formData.warnaPrimary}
-                      onChange={(e) => setFormData({ ...formData, warnaPrimary: e.target.value, temaPreset: 'custom' })}
+                      onChange={(e) => handleCustomColorChange('warnaPrimary', e.target.value)}
                       className="h-9 w-12 rounded cursor-pointer border border-slate-300"
                     />
                     <input
                       type="text"
                       value={formData.warnaPrimary}
-                      onChange={(e) => setFormData({ ...formData, warnaPrimary: e.target.value, temaPreset: 'custom' })}
+                      onChange={(e) => handleCustomColorChange('warnaPrimary', e.target.value)}
                       className="w-full rounded-lg border border-slate-300 px-3 py-1.5 font-mono text-xs uppercase"
                     />
                   </div>
@@ -773,13 +799,13 @@ export default function PengaturanSekolahPage() {
                     <input
                       type="color"
                       value={formData.warnaPrimaryDark}
-                      onChange={(e) => setFormData({ ...formData, warnaPrimaryDark: e.target.value, temaPreset: 'custom' })}
+                      onChange={(e) => handleCustomColorChange('warnaPrimaryDark', e.target.value)}
                       className="h-9 w-12 rounded cursor-pointer border border-slate-300"
                     />
                     <input
                       type="text"
                       value={formData.warnaPrimaryDark}
-                      onChange={(e) => setFormData({ ...formData, warnaPrimaryDark: e.target.value, temaPreset: 'custom' })}
+                      onChange={(e) => handleCustomColorChange('warnaPrimaryDark', e.target.value)}
                       className="w-full rounded-lg border border-slate-300 px-3 py-1.5 font-mono text-xs uppercase"
                     />
                   </div>
@@ -793,13 +819,13 @@ export default function PengaturanSekolahPage() {
                     <input
                       type="color"
                       value={formData.warnaAccent}
-                      onChange={(e) => setFormData({ ...formData, warnaAccent: e.target.value, temaPreset: 'custom' })}
+                      onChange={(e) => handleCustomColorChange('warnaAccent', e.target.value)}
                       className="h-9 w-12 rounded cursor-pointer border border-slate-300"
                     />
                     <input
                       type="text"
                       value={formData.warnaAccent}
-                      onChange={(e) => setFormData({ ...formData, warnaAccent: e.target.value, temaPreset: 'custom' })}
+                      onChange={(e) => handleCustomColorChange('warnaAccent', e.target.value)}
                       className="w-full rounded-lg border border-slate-300 px-3 py-1.5 font-mono text-xs uppercase"
                     />
                   </div>

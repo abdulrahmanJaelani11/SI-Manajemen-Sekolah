@@ -56,7 +56,7 @@ export default async function PortalProfilPage() {
       </div>
 
       {/* Kartu Identitas Singkat */}
-      <div className="rounded-3xl bg-gradient-to-br from-blue-700 to-indigo-800 text-white p-8 shadow-xl">
+      <div className="rounded-3xl bg-gradient-to-br from-blue-700 to-blue-900 text-white p-8 shadow-xl">
         <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
           <div className="h-20 w-20 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center flex-shrink-0">
             <GraduationCap className="h-10 w-10 text-white" />

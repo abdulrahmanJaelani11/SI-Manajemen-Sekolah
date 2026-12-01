@@ -99,7 +99,7 @@ const FullLogo = ({ variant = 'default' }: FullLogoProps) => {
             className="h-full w-full object-contain"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center rounded-lg bg-[#1E3A8A] text-white">
+          <div className="flex h-full w-full items-center justify-center rounded-lg bg-blue-900 text-white">
             <GraduationCap className="h-5 w-5 text-amber-400" />
           </div>
         )}

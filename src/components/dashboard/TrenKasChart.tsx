@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import dynamic from 'next/dynamic'
 import { ApexOptions } from 'apexcharts'
 import { formatRupiah } from '@/lib/terbilang'
@@ -27,6 +27,30 @@ export default function TrenKasChart({
   const { theme, resolvedTheme } = useTheme()
   const isDark = (resolvedTheme || theme) === 'dark'
   const [chartType, setChartType] = useState<'bar' | 'area'>('bar')
+  const [primaryColor, setPrimaryColor] = useState('#2563eb')
+
+  useEffect(() => {
+    const syncPrimaryColor = () => {
+      const val = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim()
+      if (val) {
+        setPrimaryColor(val)
+      }
+    }
+
+    syncPrimaryColor()
+    const handleThemeUpdate = (e: CustomEvent<{ warnaPrimary?: string }>) => {
+      if (e.detail?.warnaPrimary) {
+        setPrimaryColor(e.detail.warnaPrimary)
+      } else {
+        setTimeout(syncPrimaryColor, 0)
+      }
+    }
+
+    window.addEventListener('school-theme-updated' as any, handleThemeUpdate as any)
+    return () => {
+      window.removeEventListener('school-theme-updated' as any, handleThemeUpdate as any)
+    }
+  }, [])
 
   const categories = useMemo(() => {
     return (
@@ -58,10 +82,10 @@ export default function TrenKasChart({
           left: 0,
           blur: 4,
           opacity: isArea ? 0.15 : 0,
-          color: '#3b82f6',
+          color: primaryColor,
         },
       },
-      colors: ['#3b82f6'],
+      colors: [primaryColor],
       plotOptions: {
         bar: {
           horizontal: false,
@@ -77,7 +101,7 @@ export default function TrenKasChart({
         ? {
             curve: 'smooth',
             width: 3,
-            colors: ['#3b82f6'],
+            colors: [primaryColor],
           }
         : {
             show: false,
@@ -140,7 +164,7 @@ export default function TrenKasChart({
         },
       },
     }
-  }, [chartType, categories, isArea, isDark])
+  }, [chartType, categories, isArea, isDark, primaryColor])
 
   const series = useMemo(() => {
     return [

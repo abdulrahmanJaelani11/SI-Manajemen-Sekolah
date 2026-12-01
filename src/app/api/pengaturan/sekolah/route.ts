@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import prisma from '@/lib/prisma'
 import { apiError, apiSuccess } from '@/lib/api-response'
 import { requirePermission } from '@/lib/auth/api-guard'
@@ -175,6 +176,8 @@ export async function PUT(request: NextRequest) {
         daftarJenjang,
       }
     })
+
+    revalidatePath('/', 'layout')
 
     return apiSuccess({
       message: 'Profil sekolah dan konfigurasi mode satuan pendidikan berhasil diperbarui',

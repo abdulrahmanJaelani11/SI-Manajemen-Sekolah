@@ -73,7 +73,7 @@ export default async function PortalLayout({
       <AOSInit />
       <ScrollToTop />
       {/* 1. TOPBAR INFORMASI KONTAK & AKSES SISTEM */}
-      <div className="bg-[#1E3A8A] text-blue-100 text-xs py-2 px-4 sm:px-8 border-b border-blue-800/60 block">
+      <div className="bg-blue-900 text-blue-100 text-xs py-2 px-4 sm:px-8 border-b border-blue-800/60 block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="hidden md:flex items-center gap-6">
             {profil.telepon && (
@@ -131,12 +131,12 @@ export default async function PortalLayout({
                 className="h-12 w-12 rounded-xl object-contain shadow-sm border border-slate-100 p-1 bg-white"
               />
             ) : (
-              <div className="h-12 w-12 rounded-xl bg-[#1E3A8A] text-white flex items-center justify-center shadow-md shadow-blue-950/20 group-hover:scale-105 transition">
+              <div className="h-12 w-12 rounded-xl bg-blue-900 text-white flex items-center justify-center shadow-md shadow-blue-950/20 group-hover:scale-105 transition">
                 <GraduationCap className="h-7 w-7 text-amber-400" />
               </div>
             )}
             <div>
-              <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-tight group-hover:text-[#2563EB] transition">
+              <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-tight group-hover:text-blue-600 transition">
                 {profil.namaSekolah}
               </h1>
               <p className="text-[11px] font-medium text-slate-500 flex items-center gap-1.5 mt-0.5">
@@ -150,37 +150,37 @@ export default async function PortalLayout({
           <nav className="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-700">
             <Link
               href="/"
-              className="px-3.5 py-2 rounded-xl hover:text-[#2563EB] hover:bg-slate-50 transition"
+              className="px-3.5 py-2 rounded-xl hover:text-blue-600 hover:bg-slate-50 transition"
             >
               Beranda
             </Link>
             <Link
               href="/portal/profil"
-              className="px-3.5 py-2 rounded-xl hover:text-[#2563EB] hover:bg-slate-50 transition"
+              className="px-3.5 py-2 rounded-xl hover:text-blue-600 hover:bg-slate-50 transition"
             >
               Profil & Visi Misi
             </Link>
             <Link
               href="/portal/guru"
-              className="px-3.5 py-2 rounded-xl hover:text-[#2563EB] hover:bg-slate-50 transition"
+              className="px-3.5 py-2 rounded-xl hover:text-blue-600 hover:bg-slate-50 transition"
             >
               Dewan Guru
             </Link>
             <Link
               href="/portal/berita"
-              className="px-3.5 py-2 rounded-xl hover:text-[#2563EB] hover:bg-slate-50 transition"
+              className="px-3.5 py-2 rounded-xl hover:text-blue-600 hover:bg-slate-50 transition"
             >
               Warta & Berita
             </Link>
             <Link
               href="/portal/fasilitas"
-              className="px-3.5 py-2 rounded-xl hover:text-[#2563EB] hover:bg-slate-50 transition"
+              className="px-3.5 py-2 rounded-xl hover:text-blue-600 hover:bg-slate-50 transition"
             >
               Fasilitas
             </Link>
             <Link
               href="/portal/kegiatan"
-              className="px-3.5 py-2 rounded-xl hover:text-[#2563EB] hover:bg-slate-50 transition"
+              className="px-3.5 py-2 rounded-xl hover:text-blue-600 hover:bg-slate-50 transition"
             >
               Kegiatan
             </Link>
@@ -198,7 +198,7 @@ export default async function PortalLayout({
       <main className="flex-1">{children}</main>
 
       {/* 4. FOOTER PUBLIK RESMI */}
-      <footer className="bg-[#1E3A8A] text-blue-100 pt-16 pb-8 border-t border-blue-800/60">
+      <footer className="bg-blue-900 text-blue-100 pt-16 pb-8 border-t border-blue-800/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-blue-800/50">
             {/* Kolom 1: Profil */}
@@ -211,7 +211,7 @@ export default async function PortalLayout({
                     className="h-10 w-10 rounded-lg object-contain bg-white p-1"
                   />
                 ) : (
-                  <div className="h-10 w-10 rounded-lg bg-[#2563EB] text-white flex items-center justify-center">
+                  <div className="h-10 w-10 rounded-lg bg-blue-600 text-white flex items-center justify-center">
                     <GraduationCap className="h-6 w-6 text-amber-400" />
                   </div>
                 )}

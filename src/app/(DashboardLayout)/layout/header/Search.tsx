@@ -67,7 +67,7 @@ function Search() {
 
         <Input
           placeholder='Cari menu atau fitur...'
-          className='rounded-xl pl-10 bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#3B82F6] dark:bg-slate-800 dark:border-slate-700 dark:text-white dark:placeholder:text-slate-500'
+          className='rounded-xl pl-10 bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 dark:bg-slate-800 dark:border-slate-700 dark:text-white dark:placeholder:text-slate-500'
           required
           value={query}
           onChange={(e) => setQuery(e.target.value)}

@@ -30,7 +30,7 @@ const Profile = () => {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button className='hover:ring-2 hover:ring-primary/40 rounded-full flex items-center gap-2 p-1 cursor-pointer transition'>
-            <div className='h-9 w-9 rounded-full bg-[#1E3A8A] text-white flex items-center justify-center font-bold text-sm shadow-sm'>
+            <div className='h-9 w-9 rounded-full bg-blue-900 text-white flex items-center justify-center font-bold text-sm shadow-sm'>
               {initial}
             </div>
             <div className='hidden md:flex flex-col items-start text-left'>
@@ -49,7 +49,7 @@ const Profile = () => {
           className='w-64 p-3 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'>
           {/* Header Profil */}
           <div className='p-2 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-3'>
-            <div className='h-11 w-11 rounded-xl bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center font-bold text-base flex-shrink-0'>
+            <div className='h-11 w-11 rounded-xl bg-blue-900/10 text-blue-900 dark:bg-blue-950/60 dark:text-blue-300 flex items-center justify-center font-bold text-base flex-shrink-0'>
               {initial}
             </div>
             <div className='overflow-hidden'>

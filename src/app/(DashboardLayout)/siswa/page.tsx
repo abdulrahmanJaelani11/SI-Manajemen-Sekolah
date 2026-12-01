@@ -502,7 +502,7 @@ export default function SiswaPage() {
         <div className="flex flex-wrap items-center gap-2">
           <a
             href={`/api/siswa/export?jenjangId=${selectedJenjang}&kelasId=${selectedKelas}&status=${selectedStatus}${isGuru ? `&scope=${scopeMode}` : ''}`}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 hover:border-[#3B82F6] hover:text-[#1E3A8A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 hover:border-blue-500 hover:text-blue-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition"
           >
             <Download className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
             Ekspor CSV
@@ -515,14 +515,14 @@ export default function SiswaPage() {
                   setImportResult(null)
                   setIsImportOpen(true)
                 }}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 hover:border-[#3B82F6] hover:text-[#1E3A8A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 hover:border-blue-500 hover:text-blue-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition"
               >
                 <Upload className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                 Impor CSV
               </button>
               <button
                 onClick={handleOpenAdd}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-[#1E3A8A] focus:outline-none focus:ring-2 focus:ring-[#3B82F6] focus:ring-offset-2 transition dark:bg-blue-600 dark:hover:bg-blue-500"
+                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition dark:bg-blue-600 dark:hover:bg-blue-500"
               >
                 <Plus className="h-4 w-4" />
                 Tambah Siswa
@@ -536,7 +536,7 @@ export default function SiswaPage() {
       {isGuru && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-blue-200/80 bg-gradient-to-r from-blue-50/90 via-indigo-50/50 to-white p-4 shadow-sm dark:border-blue-900/50 dark:from-blue-950/40 dark:via-slate-900 dark:to-slate-900">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#2563EB] text-white shadow-sm shadow-blue-500/20">
+            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm shadow-blue-500/20">
               <GraduationCap className="h-5 w-5 text-amber-300" />
             </div>
             <div>
@@ -603,7 +603,7 @@ export default function SiswaPage() {
       {/* 6 Statistik Kesiswaan */}
       {stats && (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 border-t-4 border-t-[#1E3A8A]">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 border-t-4 border-t-blue-900">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Siswa</span>
               <div className="rounded-lg bg-blue-50 p-2 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
@@ -681,7 +681,7 @@ export default function SiswaPage() {
               placeholder="Cari nama, NIS, NISN, atau nama wali..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 focus:border-[#3B82F6] focus:outline-none focus:ring-2 focus:ring-[#3B82F6] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
           </div>
 
@@ -801,7 +801,7 @@ export default function SiswaPage() {
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm text-slate-600 dark:text-slate-400">
-            <thead className="border-b border-slate-200 bg-slate-100/90 text-xs uppercase text-[#1E3A8A] font-semibold dark:border-slate-800 dark:bg-slate-800/60 dark:text-blue-300">
+            <thead className="border-b border-slate-200 bg-slate-100/90 text-xs uppercase text-blue-900 font-semibold dark:border-slate-800 dark:bg-slate-800/60 dark:text-blue-300">
               <tr>
                 <th scope="col" className="w-10 px-3 py-3.5 text-center">
                   <input

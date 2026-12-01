@@ -49,14 +49,14 @@ export default function KeunggulanSection({ items }: { items: KeunggulanItem[] }
               key={item.id}
               data-aos="fade-up"
               data-aos-delay={(idx % 4) * 100}
-              className="group relative flex flex-col justify-between rounded-2xl bg-white p-6 shadow-xl shadow-slate-900/5 border border-slate-100 hover:border-[#2563EB]/40 hover:shadow-2xl hover:shadow-blue-900/10 hover:-translate-y-2 transition-all duration-300"
+              className="group relative flex flex-col justify-between rounded-2xl bg-white p-6 shadow-xl shadow-slate-900/5 border border-slate-100 hover:border-blue-600/40 hover:shadow-2xl hover:shadow-blue-900/10 hover:-translate-y-2 transition-all duration-300"
             >
               <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white transition-all duration-300 shadow-sm group-hover:scale-110 group-hover:rotate-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-sm group-hover:scale-110 group-hover:rotate-3">
                   <IconComp className="h-6 w-6 stroke-[1.8]" />
                 </div>
 
-                <h3 className="mt-4 text-base font-bold text-slate-900 group-hover:text-[#2563EB] transition-colors leading-snug">
+                <h3 className="mt-4 text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug">
                   {item.judul}
                 </h3>
 

@@ -492,7 +492,7 @@ export default function PortalSiswaDashboard() {
         {/* ============================================================== */}
         {/* 1. HERO BANNER & KARTU IDENTITAS DIGITAL SISWA                 */}
         {/* ============================================================== */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1E3A8A] via-[#172554] to-[#1E3A8A] p-6 sm:p-8 text-white shadow-xl">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-900 via-blue-950 to-blue-900 p-6 sm:p-8 text-white shadow-xl">
           {/* Aksen Latar Belakang */}
           <div className="absolute right-0 top-0 -mr-16 -mt-16 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
           <div className="absolute left-1/3 bottom-0 -mb-20 h-64 w-64 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
@@ -508,7 +508,7 @@ export default function PortalSiswaDashboard() {
                     className="h-24 w-24 rounded-2xl object-cover border-2 border-white/20 shadow-lg"
                   />
                 ) : (
-                  <div className="flex h-24 w-24 items-center justify-center rounded-2xl bg-[#2563EB] text-white shadow-lg border-2 border-white/20">
+                  <div className="flex h-24 w-24 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg border-2 border-white/20">
                     <GraduationCap className="h-12 w-12 text-amber-300" />
                   </div>
                 )}
@@ -637,7 +637,7 @@ export default function PortalSiswaDashboard() {
           </div>
 
           {/* Kartu 3: Persentase Pelunasan */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm relative overflow-hidden group hover:border-blue-300 transition border-t-4 border-t-[#2563EB]">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm relative overflow-hidden group hover:border-blue-300 transition border-t-4 border-t-blue-600">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Rasio Pemenuhan Iuran
@@ -663,12 +663,12 @@ export default function PortalSiswaDashboard() {
           </div>
 
           {/* Kartu 4: Ketetapan Tarif SPP */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm relative overflow-hidden group hover:border-indigo-300 transition border-t-4 border-t-[#1E3A8A]">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm relative overflow-hidden group hover:border-indigo-300 transition border-t-4 border-t-blue-900">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Tarif SPP Bulanan
               </span>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#1E3A8A]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-900">
                 <Building2 className="h-5 w-5" />
               </div>
             </div>
@@ -691,7 +691,7 @@ export default function PortalSiswaDashboard() {
             onClick={() => setActiveTab('spp')}
             className={`flex items-center gap-2 pb-4 text-sm font-bold border-b-2 transition whitespace-nowrap ${
               activeTab === 'spp'
-                ? 'border-[#2563EB] text-[#2563EB]'
+                ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -703,7 +703,7 @@ export default function PortalSiswaDashboard() {
             onClick={() => setActiveTab('tagihan')}
             className={`flex items-center gap-2 pb-4 text-sm font-bold border-b-2 transition whitespace-nowrap ${
               activeTab === 'tagihan'
-                ? 'border-[#2563EB] text-[#2563EB]'
+                ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -715,7 +715,7 @@ export default function PortalSiswaDashboard() {
             onClick={() => setActiveTab('jadwal')}
             className={`flex items-center gap-2 pb-4 text-sm font-bold border-b-2 transition whitespace-nowrap ${
               activeTab === 'jadwal'
-                ? 'border-[#2563EB] text-[#2563EB]'
+                ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -727,7 +727,7 @@ export default function PortalSiswaDashboard() {
             onClick={() => setActiveTab('rapor')}
             className={`flex items-center gap-2 pb-4 text-sm font-bold border-b-2 transition whitespace-nowrap ${
               activeTab === 'rapor'
-                ? 'border-[#2563EB] text-[#2563EB]'
+                ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -739,7 +739,7 @@ export default function PortalSiswaDashboard() {
             onClick={() => setActiveTab('absensi')}
             className={`flex items-center gap-2 pb-4 text-sm font-bold border-b-2 transition whitespace-nowrap ${
               activeTab === 'absensi'
-                ? 'border-[#2563EB] text-[#2563EB]'
+                ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -751,7 +751,7 @@ export default function PortalSiswaDashboard() {
             onClick={() => setActiveTab('kedisiplinan')}
             className={`flex items-center gap-2 pb-4 text-sm font-bold border-b-2 transition whitespace-nowrap ${
               activeTab === 'kedisiplinan'
-                ? 'border-[#2563EB] text-[#2563EB]'
+                ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -763,7 +763,7 @@ export default function PortalSiswaDashboard() {
             onClick={() => setActiveTab('perpustakaan')}
             className={`flex items-center gap-2 pb-4 text-sm font-bold border-b-2 transition whitespace-nowrap ${
               activeTab === 'perpustakaan'
-                ? 'border-[#2563EB] text-[#2563EB]'
+                ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -775,7 +775,7 @@ export default function PortalSiswaDashboard() {
             onClick={() => setActiveTab('kalender')}
             className={`flex items-center gap-2 pb-4 text-sm font-bold border-b-2 transition whitespace-nowrap ${
               activeTab === 'kalender'
-                ? 'border-[#2563EB] text-[#2563EB]'
+                ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -787,7 +787,7 @@ export default function PortalSiswaDashboard() {
             onClick={() => setActiveTab('biodata')}
             className={`flex items-center gap-2 pb-4 text-sm font-bold border-b-2 transition whitespace-nowrap ${
               activeTab === 'biodata'
-                ? 'border-[#2563EB] text-[#2563EB]'
+                ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -799,7 +799,7 @@ export default function PortalSiswaDashboard() {
             onClick={() => setActiveTab('pembayaran')}
             className={`flex items-center gap-2 pb-4 text-sm font-bold border-b-2 transition whitespace-nowrap ${
               activeTab === 'pembayaran'
-                ? 'border-[#2563EB] text-[#2563EB]'
+                ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -1797,7 +1797,7 @@ export default function PortalSiswaDashboard() {
                   type="month"
                   value={absensiBulan}
                   onChange={(e) => setAbsensiBulan(e.target.value)}
-                  className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 focus:border-[#2563EB] focus:bg-white focus:outline-none"
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 focus:border-blue-600 focus:bg-white focus:outline-none"
                 />
                 <button
                   onClick={() => fetchAbsensi(absensiBulan)}

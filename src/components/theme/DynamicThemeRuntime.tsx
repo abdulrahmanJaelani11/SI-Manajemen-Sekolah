@@ -1,62 +1,54 @@
 'use client'
 
 import React, { useEffect } from 'react'
+import { buildThemeCssVars, type ThemeConfig } from '@/lib/theme-palette'
 
-interface ThemeConfig {
-  warnaPrimary?: string
-  warnaPrimaryDark?: string
-  warnaAccent?: string
-  warnaSidebarStart?: string
-  warnaSidebarEnd?: string
-}
+export type { ThemeConfig }
 
 export function applyThemeVariables(theme: ThemeConfig) {
   if (typeof document === 'undefined') return
 
   const root = document.documentElement
+  const cssVars = buildThemeCssVars(theme)
 
-  if (theme.warnaPrimary) {
-    root.style.setProperty('--primary', theme.warnaPrimary)
-    root.style.setProperty('--sidebar-primary', theme.warnaPrimary)
-    root.style.setProperty('--color-primary', theme.warnaPrimary)
+  for (const [key, val] of Object.entries(cssVars)) {
+    root.style.setProperty(key, val)
   }
 
-  if (theme.warnaPrimaryDark) {
-    root.style.setProperty('--primary-emphasis', theme.warnaPrimaryDark)
-    root.style.setProperty('--color-primaryemphasis', theme.warnaPrimaryDark)
-  }
-
-  if (theme.warnaAccent) {
-    root.style.setProperty('--theme-accent', theme.warnaAccent)
-    root.style.setProperty('--accent', theme.warnaAccent)
-  }
-
-  if (theme.warnaSidebarStart) {
-    root.style.setProperty('--sidebar-start', theme.warnaSidebarStart)
-  }
-
-  if (theme.warnaSidebarEnd) {
-    root.style.setProperty('--sidebar-end', theme.warnaSidebarEnd)
+  if (cssVars['--primary-dark']) {
+    const metaTheme = document.querySelector('meta[name="theme-color"]')
+    if (metaTheme) {
+      metaTheme.setAttribute('content', cssVars['--primary-dark'])
+    }
   }
 }
 
-export default function DynamicThemeRuntime() {
+export default function DynamicThemeRuntime({ initialTheme }: { initialTheme?: ThemeConfig }) {
   useEffect(() => {
-    // 1. Ambil dari cache localStorage jika ada untuk kecepatan instan
-    const cachedTheme = localStorage.getItem('school_theme_config')
-    if (cachedTheme) {
+    // 1. Terapkan tema awal dari SSR atau cache localStorage agar instan tanpa kedipan
+    if (initialTheme) {
+      applyThemeVariables(initialTheme)
       try {
-        const parsed = JSON.parse(cachedTheme)
-        applyThemeVariables(parsed)
-      } catch (e) {
-        console.error('Error parsing cached theme:', e)
+        localStorage.setItem('school_theme_config', JSON.stringify(initialTheme))
+      } catch {
+        // Abaikan error storage
+      }
+    } else {
+      const cachedTheme = localStorage.getItem('school_theme_config')
+      if (cachedTheme) {
+        try {
+          const parsed = JSON.parse(cachedTheme)
+          applyThemeVariables(parsed)
+        } catch (e) {
+          console.error('Error parsing cached theme:', e)
+        }
       }
     }
 
     // 2. Fetch data terbaru dari database
     const fetchLatestTheme = async () => {
       try {
-        const res = await fetch('/api/pengaturan/sekolah')
+        const res = await fetch('/api/pengaturan/sekolah', { cache: 'no-store' })
         const json = await res.json()
         if (json.success && json.data) {
           const config: ThemeConfig = {
@@ -93,7 +85,11 @@ export default function DynamicThemeRuntime() {
     const handleThemeUpdate = (e: CustomEvent<ThemeConfig>) => {
       if (e.detail) {
         applyThemeVariables(e.detail)
-        localStorage.setItem('school_theme_config', JSON.stringify(e.detail))
+        try {
+          localStorage.setItem('school_theme_config', JSON.stringify(e.detail))
+        } catch {
+          // Abaikan error storage
+        }
       }
     }
 
@@ -110,7 +106,7 @@ export default function DynamicThemeRuntime() {
       window.removeEventListener('school-theme-updated' as any, handleThemeUpdate as any)
       window.removeEventListener('school-profile-updated' as any, handleProfileUpdate as any)
     }
-  }, [])
+  }, [initialTheme])
 
   return null
 }

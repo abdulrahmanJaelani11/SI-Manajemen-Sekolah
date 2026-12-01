@@ -59,7 +59,7 @@ export default function LoginSiswaPage() {
         <div>
           <Link
             href="/portal"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#2563EB] hover:text-[#1E3A8A] transition"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-blue-600 hover:text-blue-900 transition"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Kembali ke Halaman Beranda Portal</span>
@@ -69,7 +69,7 @@ export default function LoginSiswaPage() {
         {/* Kartu Form Login */}
         <div className="rounded-3xl border border-slate-200/80 bg-white p-8 shadow-xl shadow-slate-900/5">
           <div className="text-center space-y-2">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1E3A8A] text-white shadow-lg shadow-blue-950/20">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-900 text-white shadow-lg shadow-blue-950/20">
               <GraduationCap className="h-9 w-9 text-amber-400" />
             </div>
             <h1 className="text-2xl font-black tracking-tight text-slate-900">

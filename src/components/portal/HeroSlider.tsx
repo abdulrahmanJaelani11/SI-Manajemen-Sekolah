@@ -48,9 +48,9 @@ export default function HeroSlider({ slides }: { slides: SlideItem[] }) {
   // Fallback jika belum ada slide aktif dari CMS
   if (!slides || slides.length === 0) {
     return (
-      <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#172554] text-white min-h-[500px] h-[calc(100vh-116px)] max-h-[920px] flex items-center justify-center">
+      <section className="relative w-full overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-950 text-white min-h-[500px] h-[calc(100vh-116px)] max-h-[920px] flex items-center justify-center">
         {/* Dekorasi Cahaya Latar Samar */}
-        <div className="absolute -left-20 -top-20 h-96 w-96 rounded-full bg-[#3B82F6]/15 blur-3xl pointer-events-none" />
+        <div className="absolute -left-20 -top-20 h-96 w-96 rounded-full bg-blue-500/15 blur-3xl pointer-events-none" />
         <div className="absolute -right-20 -bottom-20 h-96 w-96 rounded-full bg-[#F59E0B]/10 blur-3xl pointer-events-none" />
 
         {/* Ikon Latar Belakang Samar */}
@@ -58,8 +58,8 @@ export default function HeroSlider({ slides }: { slides: SlideItem[] }) {
           <GraduationCap className="h-44 w-44 text-blue-200" />
         </div>
 
-        {/* Overlay Gradien Bawah Bernuansa Navy */}
-        <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#0F172A]/95 via-[#1E3A8A]/65 to-transparent pointer-events-none" />
+        {/* Overlay Gradien Bawah Bernuansa Tema */}
+        <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-blue-950/95 via-blue-900/65 to-transparent pointer-events-none" />
 
         {/* Konten Teks & CTA di Posisi Bottom-Center */}
         <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center text-center px-4 sm:px-6 pb-16 sm:pb-20 max-w-3xl mx-auto">
@@ -106,13 +106,13 @@ export default function HeroSlider({ slides }: { slides: SlideItem[] }) {
     <section
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full overflow-hidden min-h-[500px] h-[calc(100vh-116px)] max-h-[920px] bg-[#0F172A] group"
+      className="relative w-full overflow-hidden min-h-[500px] h-[calc(100vh-116px)] max-h-[920px] bg-blue-950 group"
     >
       {/* Dekorasi Cahaya Latar Samar */}
-      <div className="absolute -left-20 -top-20 h-96 w-96 rounded-full bg-[#3B82F6]/15 blur-3xl pointer-events-none" />
+      <div className="absolute -left-20 -top-20 h-96 w-96 rounded-full bg-blue-500/15 blur-3xl pointer-events-none" />
       <div className="absolute -right-20 -bottom-20 h-96 w-96 rounded-full bg-[#F59E0B]/10 blur-3xl pointer-events-none" />
 
-      {/* Slide Item (Gambar Penuh, Overlay Navy, Teks Bottom-Center) */}
+      {/* Slide Item (Gambar Penuh, Overlay Tema, Teks Bottom-Center) */}
       {slides.map((s, idx) => (
         <div
           key={s.id}
@@ -129,13 +129,13 @@ export default function HeroSlider({ slides }: { slides: SlideItem[] }) {
               className="w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-105"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-tr from-[#1E3A8A] via-[#172554] to-[#2563EB] flex flex-col items-center justify-center text-white/40 pb-28">
+            <div className="w-full h-full bg-gradient-to-tr from-blue-900 via-blue-950 to-blue-600 flex flex-col items-center justify-center text-white/40 pb-28">
               <GraduationCap className="w-20 h-20 text-amber-400/80 mb-2" />
             </div>
           )}
 
-          {/* Overlay Gradien Bawah Bernuansa Navy (BUKAN Hitam Pekat) */}
-          <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#0F172A]/95 via-[#1E3A8A]/65 to-transparent pointer-events-none" />
+          {/* Overlay Gradien Bawah Bernuansa Tema */}
+          <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-blue-950/95 via-blue-900/65 to-transparent pointer-events-none" />
 
           {/* Konten Teks & CTA di Posisi Bottom-Center (Diperkecil & Ramping) */}
           <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center text-center px-4 sm:px-6 pb-16 sm:pb-20 max-w-3xl mx-auto">
@@ -194,14 +194,14 @@ export default function HeroSlider({ slides }: { slides: SlideItem[] }) {
           <button
             onClick={prevSlide}
             aria-label="Previous Slide"
-            className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-20 bg-[#1E3A8A]/70 hover:bg-[#2563EB] text-white border border-white/20 backdrop-blur-md w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg transition-all active:scale-90"
+            className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-20 bg-blue-900/70 hover:bg-blue-600 text-white border border-white/20 backdrop-blur-md w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg transition-all active:scale-90"
           >
             <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
           </button>
           <button
             onClick={nextSlide}
             aria-label="Next Slide"
-            className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 bg-[#1E3A8A]/70 hover:bg-[#2563EB] text-white border border-white/20 backdrop-blur-md w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg transition-all active:scale-90"
+            className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 bg-blue-900/70 hover:bg-blue-600 text-white border border-white/20 backdrop-blur-md w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg transition-all active:scale-90"
           >
             <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
           </button>

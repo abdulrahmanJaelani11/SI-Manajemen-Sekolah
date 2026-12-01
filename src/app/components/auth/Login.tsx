@@ -53,7 +53,7 @@ export const Login = () => {
 
   return (
     <>
-      <div className='min-h-screen w-full flex justify-center items-center bg-[#1E3A8A]/5 dark:bg-slate-950 p-4 transition-colors'>
+      <div className='min-h-screen w-full flex justify-center items-center bg-blue-900/5 dark:bg-slate-950 p-4 transition-colors'>
         <div className='w-full max-w-md'>
           <CardBox>
             <div className='flex justify-center mb-4'>

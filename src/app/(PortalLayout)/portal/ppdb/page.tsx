@@ -279,7 +279,7 @@ export default function PortalPpdbPage() {
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Nomor Pendaftaran
             </p>
-            <p className="text-xl font-black font-mono text-[#1E3A8A]">
+            <p className="text-xl font-black font-mono text-blue-900">
               {data.noPendaftaran}
             </p>
             <button
@@ -375,7 +375,7 @@ export default function PortalPpdbPage() {
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
       {/* Hero Banner PPDB */}
-      <section className="bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] text-white py-12 px-4 sm:px-8 print:hidden">
+      <section className="bg-gradient-to-br from-blue-900 via-blue-700 to-blue-600 text-white py-12 px-4 sm:px-8 print:hidden">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-amber-300 border border-white/20">
@@ -396,7 +396,7 @@ export default function PortalPpdbPage() {
               onClick={() => setActiveTab('daftar')}
               className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
                 activeTab === 'daftar'
-                  ? 'bg-white text-[#1E3A8A] shadow-sm'
+                  ? 'bg-white text-blue-900 shadow-sm'
                   : 'text-white hover:bg-white/10'
               }`}
             >
@@ -408,7 +408,7 @@ export default function PortalPpdbPage() {
               onClick={() => setActiveTab('cek')}
               className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
                 activeTab === 'cek'
-                  ? 'bg-white text-[#1E3A8A] shadow-sm'
+                  ? 'bg-white text-blue-900 shadow-sm'
                   : 'text-white hover:bg-white/10'
               }`}
             >
@@ -478,7 +478,7 @@ export default function PortalPpdbPage() {
                   <div className="w-full rounded-3xl border border-blue-200/80 bg-white p-5 sm:p-7 shadow-xs space-y-5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-2xl bg-blue-50 text-[#1E3A8A] flex items-center justify-center border border-blue-100 shadow-xs">
+                        <div className="h-10 w-10 rounded-2xl bg-blue-50 text-blue-900 flex items-center justify-center border border-blue-100 shadow-xs">
                           <Calendar className="h-5 w-5 text-blue-600" />
                         </div>
                         <div>
@@ -512,7 +512,7 @@ export default function PortalPpdbPage() {
                         <span className="text-[11px] font-bold text-blue-700 uppercase tracking-wider">
                           Tahun Ajaran {selectedWave.tahunAjaran}
                         </span>
-                        <h3 className="font-extrabold text-base text-[#1E3A8A] leading-snug">
+                        <h3 className="font-extrabold text-base text-blue-900 leading-snug">
                           {selectedWave.nama}
                         </h3>
                         <div className="text-xs text-slate-600 flex items-center gap-2 pt-1 border-t border-blue-200/50">
@@ -858,7 +858,7 @@ export default function PortalPpdbPage() {
                     <button
                       type="submit"
                       disabled={submitting || uploadingField !== null}
-                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1E3A8A] px-6 py-3 text-xs font-extrabold text-white shadow-md hover:bg-[#1D4ED8] disabled:opacity-50 transition"
+                      className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-900 px-6 py-3 text-xs font-extrabold text-white shadow-md hover:bg-blue-700 disabled:opacity-50 transition"
                     >
                       <UserPlus className="h-4 w-4" />
                       <span>{submitting ? 'Mengirim Pendaftaran...' : 'Kirim Pendaftaran PPDB'}</span>
@@ -925,7 +925,7 @@ export default function PortalPpdbPage() {
               <button
                 type="submit"
                 disabled={checking}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#2563EB] px-5 py-3 text-xs font-extrabold text-white shadow hover:bg-blue-700 disabled:opacity-50 transition"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-xs font-extrabold text-white shadow hover:bg-blue-700 disabled:opacity-50 transition"
               >
                 {checking ? (
                   <>

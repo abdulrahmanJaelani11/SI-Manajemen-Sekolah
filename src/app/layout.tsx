@@ -8,6 +8,7 @@ import ServiceWorkerRegister from '@/app/components/service-worker/ServiceWorker
 import prisma from '@/lib/prisma'
 
 import DynamicThemeRuntime from '@/components/theme/DynamicThemeRuntime'
+import { buildThemeCssVars, DEFAULT_THEME_CONFIG, type ThemeConfig } from '@/lib/theme-palette'
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -37,6 +38,7 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   let iconUrl = '/favicon.svg'
+  let themeConfig: ThemeConfig = { ...DEFAULT_THEME_CONFIG }
   try {
     const profil = await prisma.sekolahProfil.findFirst()
     if (profil?.faviconUrl) {
@@ -44,20 +46,31 @@ export default async function RootLayout({
     } else if (profil?.logoUrl) {
       iconUrl = profil.logoUrl
     }
+    if (profil) {
+      themeConfig = {
+        warnaPrimary: profil.warnaPrimary || DEFAULT_THEME_CONFIG.warnaPrimary,
+        warnaPrimaryDark: profil.warnaPrimaryDark || DEFAULT_THEME_CONFIG.warnaPrimaryDark,
+        warnaAccent: profil.warnaAccent || DEFAULT_THEME_CONFIG.warnaAccent,
+        warnaSidebarStart: profil.warnaSidebarStart,
+        warnaSidebarEnd: profil.warnaSidebarEnd,
+      }
+    }
   } catch {
-    // Fallback to default favicon
+    // Fallback to default favicon and theme
   }
 
+  const themeVars = buildThemeCssVars(themeConfig)
+
   return (
-    <html lang='en' suppressHydrationWarning>
+    <html lang='en' suppressHydrationWarning style={themeVars as React.CSSProperties}>
       <head>
         <link rel='icon' href={iconUrl} />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#1E3A8A" />
+        <meta name="theme-color" content={themeVars['--primary-dark']} />
       </head>
       <body className={`${dmSans.className}`}>
         <NextTopLoader
-          color="#2563EB"
+          color={themeVars['--primary']}
           initialPosition={0.08}
           crawlSpeed={200}
           height={3}
@@ -65,7 +78,7 @@ export default async function RootLayout({
           showSpinner={false}
           easing="ease"
           speed={200}
-          shadow="0 0 10px #2563EB,0 0 5px #F59E0B"
+          shadow={`0 0 10px ${themeVars['--primary']},0 0 5px #F59E0B`}
           zIndex={99999}
         />
         <ThemeProvider
@@ -73,7 +86,7 @@ export default async function RootLayout({
           defaultTheme='system'
           enableSystem
           disableTransitionOnChange>
-          <DynamicThemeRuntime />
+          <DynamicThemeRuntime initialTheme={themeConfig} />
           <ServiceWorkerRegister />
           {children}
         </ThemeProvider>

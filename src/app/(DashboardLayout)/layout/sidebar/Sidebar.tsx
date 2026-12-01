@@ -163,7 +163,7 @@ const SidebarLayout = ({ onClose }: { onClose?: () => void }) => {
       width={'270px'}
       showTrigger={false}
       mode={sidebarMode}
-      className='fixed left-0 top-0 border-r border-blue-800/30 bg-[#1E3A8A] z-10 h-screen'>
+      className='fixed left-0 top-0 border-r border-blue-800/30 bg-blue-900 z-10 h-screen'>
       {/* Logo Sekolah */}
       <div className='px-5 py-4 flex items-center overflow-hidden border-b border-blue-800/40'>
         <Link href='/dashboard' onClick={() => onClose?.()} className='w-full block hover:opacity-95 transition'>
@@ -191,7 +191,7 @@ const SidebarLayout = ({ onClose }: { onClose?: () => void }) => {
                         onClick={() => onClose?.()}
                         className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all duration-150 ${
                           isSelected
-                            ? 'bg-[#2563EB] text-white shadow-md shadow-blue-900/40 font-bold border-l-4 border-[#F59E0B]'
+                            ? 'bg-blue-600 text-white shadow-md shadow-blue-900/40 font-bold border-l-4 border-[#F59E0B]'
                             : 'text-blue-100 hover:bg-blue-800/50 hover:text-white font-medium'
                         }`}>
                         <Icon
@@ -274,7 +274,7 @@ const SidebarLayout = ({ onClose }: { onClose?: () => void }) => {
                           onClick={() => onClose?.()}
                           className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs transition-all ${
                             isSelected
-                              ? 'bg-[#2563EB] text-white font-bold border-l-4 border-[#F59E0B] shadow-xs'
+                              ? 'bg-blue-600 text-white font-bold border-l-4 border-[#F59E0B] shadow-xs'
                               : 'text-blue-200/90 hover:text-white hover:bg-blue-800/40 font-medium'
                           }`}>
                           <Icon
@@ -297,7 +297,7 @@ const SidebarLayout = ({ onClose }: { onClose?: () => void }) => {
 
           {/* Kartu Status Peran Pengguna Aktif */}
           <div className='mt-6 mb-6 overflow-hidden'>
-            <div className='flex flex-col bg-blue-900/60 rounded-xl p-4 border border-blue-700/40'>
+            <div className='flex flex-col bg-blue-950/50 rounded-xl p-4 border border-blue-700/40'>
               <div className='flex items-center justify-between'>
                 <span className='text-[11px] font-bold uppercase tracking-wider text-amber-400'>
                   Peran Aktif
