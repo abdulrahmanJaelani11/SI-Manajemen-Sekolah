@@ -105,7 +105,33 @@ class SupabaseStorageService implements StorageService {
       url = url.replace(/\/+$/, '')
     }
     this.supabaseUrl = url
-    this.serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || ''
+    this.serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim()
+  }
+
+  private getAuthHeaders(): Record<string, string> {
+    const headers: Record<string, string> = {
+      apikey: this.serviceKey,
+    }
+    // Legacy service_role keys are JWTs; new sb_secret_ keys must only use the apikey header.
+    const isLegacyJwt =
+      !this.serviceKey.startsWith('sb_') && this.serviceKey.split('.').length === 3
+    if (isLegacyJwt) {
+      headers.Authorization = `Bearer ${this.serviceKey}`
+    }
+    return headers
+  }
+
+  private getContentType(ext: string): string {
+    const map: Record<string, string> = {
+      '.jpg': 'image/jpeg',
+      '.jpeg': 'image/jpeg',
+      '.png': 'image/png',
+      '.webp': 'image/webp',
+      '.gif': 'image/gif',
+      '.pdf': 'application/pdf',
+      '.csv': 'text/csv',
+    }
+    return map[ext.toLowerCase()] || 'application/octet-stream'
   }
 
   async upload(
@@ -117,6 +143,12 @@ class SupabaseStorageService implements StorageService {
     if (!this.supabaseUrl || !this.serviceKey) {
       throw new Error(
         'Supabase Storage credentials are missing in environment variables.'
+      )
+    }
+
+    if (this.serviceKey.startsWith('sb_publishable_')) {
+      throw new Error(
+        'SUPABASE_SERVICE_ROLE_KEY masih menggunakan Publishable Key (sb_publishable_...). Ganti dengan Secret Key (sb_secret_...) atau legacy service_role key dari Supabase Dashboard → Project Settings → API Keys.'
       )
     }
 
@@ -132,9 +164,8 @@ class SupabaseStorageService implements StorageService {
     const response = await fetch(uploadEndpoint, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${this.serviceKey}`,
-        apikey: this.serviceKey,
-        'Content-Type': 'application/octet-stream',
+        ...this.getAuthHeaders(),
+        'Content-Type': this.getContentType(ext),
         'x-upsert': 'true',
       },
       body: new Uint8Array(fileBuffer),
@@ -168,10 +199,7 @@ class SupabaseStorageService implements StorageService {
       const deleteEndpoint = `${this.supabaseUrl}/storage/v1/object/${this.bucket}/${objectKey}`
       const response = await fetch(deleteEndpoint, {
         method: 'DELETE',
-        headers: {
-          Authorization: `Bearer ${this.serviceKey}`,
-          apikey: this.serviceKey,
-        },
+        headers: this.getAuthHeaders(),
       })
 
       return response.ok
